@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T16:10:00Z",
+  "title": "Design System: Koh Kong",
+  "extensions": {
+    "colorMeta": {
+      "ocean": { "role": "primary", "displayName": "Deep Ocean", "canonical": "#073B4C", "tonalRamp": ["#060C0F", "#0D2933", "#18485A", "#3A687B", "#5B8A9D", "#7DADC1", "#B1CFDB", "#E7F0F5"] },
+      "teal": { "role": "primary", "displayName": "Ocean Teal", "canonical": "#0B7285", "tonalRamp": ["#040D10", "#002B36", "#004D5F", "#006D80", "#378FA3", "#5EB3C7", "#A2D3DF", "#E2F2F6"] },
+      "seafoam": { "role": "secondary", "displayName": "Seafoam", "canonical": "#B8DED8", "tonalRamp": ["#080C0C", "#152927", "#274945", "#466964", "#678B85", "#89AEA8", "#B8CFCB", "#E9F0EF"] },
+      "sand": { "role": "secondary", "displayName": "Sand", "canonical": "#E9DDC7", "tonalRamp": ["#0C0B08", "#2A2419", "#4A412E", "#6A604D", "#8C816D", "#AFA48F", "#CFC8BB", "#F0EEEA"] },
+      "warm": { "role": "neutral", "displayName": "Warm White", "canonical": "#F8F7F2", "tonalRamp": ["#0C0B09", "#27251E", "#454236", "#646155", "#858375", "#A8A597", "#CBC9C0", "#EFEEEB"] },
+      "navy": { "role": "neutral", "displayName": "Dark Navy", "canonical": "#071F2B", "tonalRamp": ["#080C0E", "#19272F", "#2D4653", "#4C6574", "#6C8796", "#8FAAB9", "#BBCCD6", "#EAEFF3"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0A2A36", "tonalRamp": ["#080C0E", "#162830", "#284754", "#476674", "#678896", "#89ABBA", "#B8CDD7", "#E9F0F3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, bottom-left over a scrim, authored lines in masks." },
+      "headline": { "displayName": "Headline", "purpose": "Section openers split into masked lines; Nature's single words run up to 14rem at 0.86." },
+      "title": { "displayName": "Title", "purpose": "Destination names, optionally followed by a pen alias at half size." },
+      "body": { "displayName": "Body", "purpose": "Short story paragraphs, 32-48ch; seafoam on dark, ink on warm." },
+      "label": { "displayName": "Label", "purpose": "Nav links, Explore/Close toggles, coordinates line, footer meta; uppercase, tracked." },
+      "label-cta": { "displayName": "CTA Label", "purpose": "Magnetic CTA text; uppercase, medium weight." },
+      "hand": { "displayName": "Hand", "purpose": "Margin notes, captions, detail labels and the cursor label. Never headlines, body or controls." }
+    },
+    "shadows": [
+      { "name": "pen-halo", "value": "drop-shadow(0 1px 1px rgba(7,31,43,0.55)) drop-shadow(0 0 10px rgba(7,31,43,0.45))", "purpose": "CSS filter on doodles drawn over bright sky so the sand line reads. Legibility only, not elevation." },
+      { "name": "scrim-bottom", "value": "linear-gradient(to top, rgba(7,31,43,0.82) 0%, rgba(7,31,43,0.35) 38%, rgba(7,31,43,0) 62%)", "purpose": "Navy-alpha legibility scrim under type on full-bleed photographs. The only permitted gradient form." }
+    ],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "House ease (GSAP expo.out default, CSS --ease-expo, Framer [0.16,1,0.3,1]) for reveals, nav, underline draws and expansion." },
+      { "name": "gsap-defaults", "value": "gsap.defaults({ ease: 'expo.out', duration: 1.2, autoRound: false })", "purpose": "autoRound:false is required so pathLength=1 dash offsets tween as fractions instead of snapping 1 to 0." },
+      { "name": "pen-draw", "value": "strokeDasharray 1, strokeDashoffset 1 -> 0, power2.inOut, 1.4s, stagger 0.08", "purpose": "Draw-on for every .pen stroke (pathLength=1), triggered once at top 85%." },
+      { "name": "line-boil", "value": "feTurbulence fractalNoise baseFrequency 0.035, numOctaves 2, displacement scale 2.6, seed cycles [2,7,13] every 125ms (8fps)", "purpose": "Frame-by-frame wobble on all doodles; paused when the tab is hidden, off under reduced motion." },
+      { "name": "line-reveal", "value": "yPercent 115 -> 0, rotate 2 -> 0, 1.5s, stagger 0.1", "purpose": "Masked headline lines rising into place." },
+      { "name": "clip-reveal", "value": "clip-path inset wipe (up | left | right), 1.7s expo.inOut; inner image 1.3 -> 1 over 2.2s", "purpose": "Photo frames opening." },
+      { "name": "fade-rise", "value": "y 36 -> 0, autoAlpha 0 -> 1, 1.4s", "purpose": "Body copy and supporting blocks." },
+      { "name": "smooth-scroll", "value": "Lenis { lerp: 0.085, wheelMultiplier: 0.95 } driven by gsap.ticker, lagSmoothing(0)", "purpose": "Page smooth scroll; skipped under reduced motion. Programmatic scroll via scrollToId (1.6s) moves focus." },
+      { "name": "ocean-pin", "value": "pin + horizontal x scrub 1 over track overflow; wake dashoffset and MotionPath boat on the same trigger", "purpose": "Signature horizontal strip (>=768px). Reduced: wake fully drawn, boat at 0.94." },
+      { "name": "route-mask", "value": "mask stroke dashoffset mapped pin to pin by cumulative segment length, scrubbed by the list", "purpose": "Sticky map route reveal in Destinations." },
+      { "name": "panel-stack", "value": "sticky 100svh panels; covered panel scales to 0.94 and darkens to 0.7 navy as the next arrives", "purpose": "Nature section depth." },
+      { "name": "ambient", "value": "drift 26s alternate (scale 1.02 -> 1.1); bob 2.4s; flap 0.9s", "purpose": "Slow life on still photos and doodles; all disabled under reduced motion and ?still." },
+      { "name": "spring-pointer", "value": "magnetic { stiffness 220, damping 16, mass 0.4 }; cursor { stiffness 520, damping 42, mass 0.6 }", "purpose": "Framer Motion springs for the CTA lean and the trailing cursor; mouse/fine pointers only." },
+      { "name": "video-fade", "value": "opacity 0 -> 1 over 1.2s on first 'playing' event", "purpose": "Invisible poster-to-video hand-off in LoopVideo." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Magnetic CTA",
+      "kind": "button",
+      "refersTo": "cta-magnetic",
+      "description": "Narrative CTA: tracked uppercase label plus a 56px outlined circle well with an arrow; underline draws and well fills on hover.",
+      "html": "<div style=\"background:var(--color-navy,#071F2B);padding:32px\"><a href=\"#\" class=\"ds-cta\"><span class=\"ds-cta-label\">Explore the Coast</span><span class=\"ds-cta-well\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></span></a></div>",
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:20px;padding:12px 0;color:var(--color-warm,#F8F7F2);text-decoration:none;font-family:var(--font-sans,'Schibsted Grotesk',sans-serif)} .ds-cta-label{position:relative;font-size:0.95rem;font-weight:500;text-transform:uppercase;letter-spacing:0.16em} .ds-cta-label::after{content:'';position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 700ms cubic-bezier(0.16,1,0.3,1)} .ds-cta:hover .ds-cta-label::after,.ds-cta:focus-visible .ds-cta-label::after{transform:scaleX(1)} .ds-cta-well{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:9999px;border:1px solid rgba(248,247,242,0.6);transition:background-color 500ms,color 500ms} .ds-cta-well svg{transition:transform 500ms} .ds-cta:hover .ds-cta-well{background:var(--color-warm,#F8F7F2);color:var(--color-ocean,#073B4C)} .ds-cta:hover .ds-cta-well svg{transform:translateY(2px)} .ds-cta:focus-visible{outline:2px solid var(--color-seafoam,#B8DED8);outline-offset:4px}"
+    },
+    {
+      "name": "Underlined Text Link",
+      "kind": "button",
+      "refersTo": "link-underlined",
+      "description": "Tracked uppercase link or toggle with a sand bottom rule that brightens on hover (Plan the escape, Explore, Photo credits).",
+      "html": "<div style=\"background:var(--color-navy,#071F2B);padding:32px\"><button type=\"button\" class=\"ds-link\">Explore<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></div>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid rgba(233,221,199,0.5);border-radius:0;padding:0 0 4px;color:var(--color-sand,#E9DDC7);font-family:var(--font-sans,'Schibsted Grotesk',sans-serif);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.18em;cursor:pointer;transition:border-color 300ms} .ds-link svg{transition:transform 500ms} .ds-link:hover{border-bottom-color:var(--color-sand,#E9DDC7)} .ds-link:hover svg{transform:rotate(90deg)} .ds-link:focus-visible{outline:2px solid var(--color-seafoam,#B8DED8);outline-offset:4px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar-solid",
+      "description": "Gloock wordmark, tracked uppercase section links with a sand hairline on hover, underlined text link right. Transparent over the hero, solid navy after it.",
+      "html": "<header class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-mark\">Koh Kong</a><ul class=\"ds-nav-links\"><li><a href=\"#\">Coast</a></li><li><a href=\"#\">Ocean</a></li><li><a href=\"#\">Places</a></li><li><a href=\"#\">Wild</a></li></ul><a href=\"#\" class=\"ds-nav-cta\">Plan the escape</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:var(--color-navy,#071F2B);color:var(--color-warm,#F8F7F2);font-family:var(--font-sans,'Schibsted Grotesk',sans-serif)} .ds-nav a{color:inherit;text-decoration:none} .ds-nav-mark{font-family:var(--font-display,Gloock,serif);font-size:1.5rem;line-height:1;letter-spacing:-0.025em} .ds-nav-links{display:flex;gap:40px;list-style:none;margin:0;padding:0} .ds-nav-links a{position:relative;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.18em;color:rgba(248,247,242,0.8);transition:color 300ms} .ds-nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--color-sand,#E9DDC7);transform:scaleX(0);transform-origin:right;transition:transform 500ms} .ds-nav-links a:hover{color:var(--color-warm,#F8F7F2)} .ds-nav-links a:hover::after{transform:scaleX(1);transform-origin:left} .ds-nav-cta{border-bottom:1px solid rgba(233,221,199,0.7);padding-bottom:2px;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.18em;transition:color 300ms,border-color 300ms} .ds-nav-cta:hover{color:var(--color-sand,#E9DDC7);border-color:var(--color-sand,#E9DDC7)} .ds-nav a:focus-visible{outline:2px solid var(--color-seafoam,#B8DED8);outline-offset:4px}"
+    },
+    {
+      "name": "Photo Frame with Hand Note",
+      "kind": "card",
+      "refersTo": "hand-note-patch",
+      "description": "Square-cornered photo frame on a tinted ground with a handwritten sand note on a flat navy patch overlapping its bottom edge. Not a card: no radius, border or shadow.",
+      "html": "<div style=\"background:var(--color-navy,#071F2B);padding:32px 32px 56px\"><figure class=\"ds-frame\"><div class=\"ds-frame-img\"></div><figcaption class=\"ds-frame-note\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4\"/></svg><span>a fishing village on stilts</span></figcaption></figure></div>",
+      "css": ".ds-frame{position:relative;margin:0;max-width:420px} .ds-frame-img{aspect-ratio:16/10;background:linear-gradient(to top,rgba(7,31,43,0.5),rgba(7,31,43,0) 60%),var(--color-teal,#0B7285);border-radius:0} .ds-frame-note{position:absolute;right:16px;bottom:-20px;display:flex;align-items:center;gap:6px;background:var(--color-navy,#071F2B);padding:4px 12px;color:var(--color-sand,#E9DDC7);font-family:var(--font-hand,'Nanum Pen Script',cursive);font-size:1.6rem;line-height:1}"
+    },
+    {
+      "name": "Pen Doodle",
+      "kind": "custom",
+      "refersTo": "hand-note",
+      "description": "Signature hand-drawn SVG: .pen strokes (no fill, round caps, currentColor) drawn on via a pathLength=1 dash, under the 8fps turbulence boil. Hover replays the draw here.",
+      "html": "<div class=\"ds-doodle-wrap\"><svg class=\"ds-doodle\" viewBox=\"0 0 244 28\" fill=\"none\"><path pathLength=\"1\" d=\"M3 15 C22 3 42 3 62 14 C82 25 102 25 122 14 C142 3 162 3 182 14 C202 25 222 25 241 12\"/></svg><span class=\"ds-doodle-note\">where the ocean meets the wild</span></div>",
+      "css": ".ds-doodle-wrap{background:var(--color-ocean,#073B4C);padding:32px;color:var(--color-seafoam,#B8DED8)} .ds-doodle{width:240px;height:28px;display:block} .ds-doodle path{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(0.45,0,0.55,1)} .ds-doodle-wrap:hover .ds-doodle path{animation:ds-draw 1.4s cubic-bezier(0.45,0,0.55,1)} @keyframes ds-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}} .ds-doodle-note{display:block;margin-top:12px;color:var(--color-sand,#E9DDC7);font-family:var(--font-hand,'Nanum Pen Script',cursive);font-size:1.7rem;line-height:1} @media (prefers-reduced-motion:reduce){.ds-doodle-wrap:hover .ds-doodle path{animation:none}}"
+    },
+    {
+      "name": "Masked Headline",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Gloock headline authored line by line, each line in its own overflow mask so it rises into place; second line indented off-axis.",
+      "html": "<div style=\"background:var(--color-warm,#F8F7F2);padding:40px\"><h2 class=\"ds-headline\"><span class=\"ds-mask\"><span>Beyond the</span></span><span class=\"ds-mask\"><span style=\"padding-left:18%\">Horizon.</span></span></h2></div>",
+      "css": ".ds-headline{margin:0;color:var(--color-ocean,#073B4C);font-family:var(--font-display,Gloock,serif);font-weight:400;font-size:clamp(3.4rem,8vw,6rem);line-height:0.88;letter-spacing:-0.03em} .ds-mask{display:block;overflow:hidden;padding-bottom:0.08em;margin-bottom:-0.08em} .ds-mask>span{display:block;animation:ds-rise 1.5s cubic-bezier(0.16,1,0.3,1) both} .ds-mask:nth-child(2)>span{animation-delay:0.1s} @keyframes ds-rise{from{transform:translateY(115%) rotate(2deg)}} @media (prefers-reduced-motion:reduce){.ds-mask>span{animation:none}}"
+    },
+    {
+      "name": "Labelled Cursor",
+      "kind": "custom",
+      "refersTo": "hand-note",
+      "description": "Fine-pointer cursor: a 10px sand dot that opens into a 96px ring with a handwritten label over elements that request one. Shown here in its open state.",
+      "html": "<div style=\"background:var(--color-teal,#0B7285);padding:32px;display:flex;gap:40px;align-items:center\"><span class=\"ds-cursor-dot\"></span><span class=\"ds-cursor-ring\">Explore</span></div>",
+      "css": ".ds-cursor-dot{width:10px;height:10px;border-radius:9999px;background:var(--color-sand,#E9DDC7)} .ds-cursor-ring{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:9999px;border:1px solid var(--color-sand,#E9DDC7);background:rgba(7,31,43,0.55);color:var(--color-sand,#E9DDC7);font-family:var(--font-hand,'Nanum Pen Script',cursive);font-size:1.5rem;line-height:1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Traveller's Sketchbook",
+    "overview": "Every surface is a real photograph or film loop of the coast, and over it a second hand annotates in pen: a sun, gulls, a curled arrow, a boat dragging its wake. The photography carries the weight; the type frames it; the doodles are the one playful voice. Line work is drawn on as the visitor scrolls and then keeps living, wobbling at 8fps like frame-by-frame 2D animation laid over live footage.\n\nThe page is built from whole-colour regions, not containers. Deep ocean and dark navy own entire sections and full-bleed frames; warm white carries the one editorial passage. Nothing floats in a card. Images are hard-edged rectangles revealed by clip-path wipes and drifting inside their windows; separation comes from section colour, hairline sand rules and generous air.\n\nMotion is the story: the visitor lands above the coast, slides sideways along the water, follows a drawn route pin to pin, walks through stacked forest panels and ends at sunset. Every effect has a reduced-motion state that tells the same story at rest.",
+    "keyCharacteristics": [
+      "Real, credited photography and drone video, full-bleed or in hard-edged frames.",
+      "Hand-drawn SVG pen strokes with a turbulence \"boil\", drawn on by scroll.",
+      "Handwritten notes (Nanum Pen Script) as the only annotation voice.",
+      "Huge, tight Gloock display set against a quiet Schibsted Grotesk text face.",
+      "Whole-section colour fields; no cards, no rounded rectangles, no blur.",
+      "Scroll-scrubbed choreography with a complete reduced-motion fallback."
+    ],
+    "rules": [
+      { "name": "The Region Rule", "body": "Colour arrives as whole sections and full-bleed frames, never as boxes. A new surface picks its ground from Deep Ocean, Dark Navy or Warm White and fills edge to edge.", "section": "colors" },
+      { "name": "The Line-Ink Rule", "body": "Seafoam and Sand draw on dark and on photographs; Ocean Teal draws on Warm White. Line-ink never fills a shape larger than a map pin.", "section": "colors" },
+      { "name": "The Masked Line Rule", "body": "Headlines are authored line by line, each line in its own overflow mask, so they can rise into place. Never let the browser choose the break in a display line.", "section": "typography" },
+      { "name": "The Margin Note Rule", "body": "Nanum Pen Script is for annotations (captions, notes, detail labels, the cursor), never for headlines, body or controls.", "section": "typography" },
+      { "name": "The Off-Axis Rule", "body": "Photos and text never sit in an even grid of equal tiles. Each beat changes width, alignment or vertical offset from the last.", "section": "layout" },
+      { "name": "The Scrim-Only Gradient Rule", "body": "A gradient is allowed only as a navy-alpha legibility scrim over a photograph. Never a colour-to-colour field, never decoration.", "section": "elevation" },
+      { "name": "The Square-or-Circle Rule", "body": "A shape is either a hard rectangle or a full circle. No border-radius in between.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do fill whole sections and frames edge to edge with Deep Ocean, Dark Navy or Warm White.",
+      "Do annotate photographs with `.pen` strokes and Nanum Pen Script notes in sand or seafoam on dark, teal on warm.",
+      "Do draw pens on with `pathLength=1` and a dashoffset tween, with `gsap.defaults({ autoRound: false })` in force.",
+      "Do put every scroll effect inside `gsap.matchMedia()` with a `(prefers-reduced-motion: no-preference)` branch and a `(prefers-reduced-motion: reduce)` branch that shows the finished state.",
+      "Do run smooth scroll as Lenis on GSAP's ticker, and use Framer Motion for pointer-driven UI (cursor, magnetism, nav, expansion).",
+      "Do keep text over photographs on a navy-alpha scrim.",
+      "Do use real, licensed photography with provenance embedded in each file and a footer credit; flag stand-ins as `verified: false` and never caption them as the named place.",
+      "Do use svh in full-bleed `sizes` formulas for portrait cover crops.",
+      "Do keep `?still` working: it simulates reduced motion for review captures."
+    ],
+    "donts": [
+      "Don't use cards, boxed tiles or rounded-rectangle containers.",
+      "Don't use border-radius other than a perfect circle.",
+      "Don't use glassmorphism or backdrop blur; a patch behind text is flat navy.",
+      "Don't use heavy or colour-to-colour gradients; scrims only.",
+      "Don't add box shadows for elevation.",
+      "Don't set headlines, body or controls in the pen hand.",
+      "Don't use geometric icon glyphs as doodles; doodles are irregular pen paths with the boil.",
+      "Don't autoplay video under reduced motion or Save-Data, or load it before it nears the viewport."
+    ]
+  }
+}

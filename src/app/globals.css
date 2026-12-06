@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean: #073b4c;
+  --color-teal: #0b7285;
+  --color-seafoam: #b8ded8;
+  --color-sand: #e9ddc7;
+  --color-warm: #f8f7f2;
+  --color-navy: #071f2b;
+  --color-ink: #0a2a36;
+
+  --font-display: var(--font-gloock), "Times New Roman", serif;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-pen), "Comic Sans MS", cursive;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-navy);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-warm);
+  color: var(--color-ocean);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "kern";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-seafoam);
+  color: var(--color-navy);
+}
+
+/* Scrollbar in the coastal palette */
+html {
+  scrollbar-color: var(--color-teal) var(--color-navy);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-teal);
+  border: 2px solid var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-seafoam);
+  outline-offset: 4px;
+}
+.on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: var(--color-teal);
+}
+
+a {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Hand-drawn pen strokes: visible by default, GSAP draws them in */
+.pen {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45) translateY(4px);
+  }
+}
+.flap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flap {
+    animation: none;
+  }
+}
+
+/* Masked line reveal wrapper */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Intro elements are hidden only when JS + motion are available, then revealed by GSAP */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.still) [data-intro] {
+    visibility: hidden;
+  }
+}
+/* Nav arrives last in the hero entrance */
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.still) .nav-intro {
+    animation: nav-in 1.1s var(--ease-expo) 1.9s both;
+  }
+}
+
+/* Copy that only tells the truth in one motion mode */
+@media (prefers-reduced-motion: reduce) {
+  .motion-only {
+    display: none !important;
+  }
+  .reduced-only {
+    display: inline !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .reduced-only {
+    display: none !important;
+  }
+}
+html.still .motion-only {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  html.still .reduced-only {
+    display: inline !important;
+  }
+}
+
+html.still .drift,
+html.still .bob,
+html.still .flap {
+  animation: none;
+}
+
+/* Slow ocean breathing on still photographs */
+@keyframes drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.2%, -1%, 0);
+  }
+}
+.drift {
+  animation: drift 26s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .bob {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (pointer: fine) {
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
+    cursor: none;
+  }
+}
